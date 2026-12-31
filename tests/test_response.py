@@ -25,6 +25,13 @@ def model_cls(request):
     return request.param
 
 
+def test_multi_status_response(model_cls):
+    response = Response(HTTP_207=model_cls)
+    assert response.find_model(207) is model_cls
+    assert response.generate_spec()["207"]["description"] == "Multi-Status"
+    assert Response("HTTP_207").generate_spec() == {"207": {"description": "Multi-Status"}}
+
+
 def test_init_response(model_cls):
     for args, kwargs in [
         ([200], {}),

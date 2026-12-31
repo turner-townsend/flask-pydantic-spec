@@ -267,6 +267,7 @@ DEFAULT_CODE_DESC = {
     "HTTP_204": "No Content",
     "HTTP_205": "Reset Content",
     "HTTP_206": "Partial Content",
+    "HTTP_207": "Multi-Status",
     # Redirection 3xx
     "HTTP_300": "Multiple Choices",
     "HTTP_301": "Moved Permanently",
